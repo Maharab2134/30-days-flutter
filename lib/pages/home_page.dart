@@ -6,7 +6,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
    final int days = 30;
-    final name = 'Maharab';
+   final name = 'Maharab';
     return Scaffold(
       appBar: AppBar(
         title: Text('Catalog App'),
