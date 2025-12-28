@@ -6,9 +6,8 @@ class MyDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Uri imageUrl = Uri.parse(
-      'https://avatars.githubusercontent.com/u/9919?s=280&v=4',
-    );
+    final Uri imageUrl = Uri.parse('https://avatars.githubusercontent.com/u/9919?s=280&v=4');
+  
     return Drawer(
       child: Container(
         color: const Color.fromARGB(255, 48, 158, 183),

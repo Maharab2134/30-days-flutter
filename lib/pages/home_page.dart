@@ -12,10 +12,8 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(title: Text('Catalog App')),
 
       body: Center(
-        child: Container(
-          child: Text(
-            'Welcome to $days days flutter by $name',
-          ), //$days are string interpolations
+        child: Text(
+          'Welcome to $days days flutter by $name',
         ),
       ),
 
