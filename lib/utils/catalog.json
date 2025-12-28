@@ -1,0 +1,44 @@
+{
+    "products": [
+        {
+            "id": 1,
+            "name": "iPhone 12",
+            "description": "Latest Apple iPhone with A14 Bionic chip",
+            "price": 999,
+            "color": "#33505a",
+            "image": "https://example.com/images/iphone12.png"
+        },
+        {
+            "id": 2,
+            "name": "Samsung Galaxy S21",
+            "description": "Flagship Samsung phone with excellent camera",
+            "price": 899,
+            "color": "#aabbcc",
+            "image": "https://example.com/images/galaxys21.png"
+        },
+        {
+            "id": 3,
+            "name": "Google Pixel 5",
+            "description": "Google's own smartphone with pure Android experience",
+            "price": 699,
+            "color": "#ddeeff",
+            "image": "https://example.com/images/pixel5.png"
+        },
+        {
+            "id": 4,
+            "name": "OnePlus 9",
+            "description": "High-performance phone with fast charging",
+            "price": 729,
+            "color": "#ffcc00",
+            "image": "https://example.com/images/oneplus9.png"
+        },
+        {
+            "id": 5,
+            "name": "Sony Xperia 1 II",
+            "description": "Sony's flagship with 4K display and professional camera features",
+            "price": 1199,
+            "color": "#000000",
+            "image": "https://example.com/images/xperia1ii.png"
+        }
+    ]
+}

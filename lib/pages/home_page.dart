@@ -6,21 +6,19 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-   final int days = 30;
-   final name = 'Maharab';
+    final int days = 30;
+    final name = 'Maharab';
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Catalog App'),
+      appBar: AppBar(title: Text('Catalog App')),
+
+      body: Center(
+        child: Container(
+          child: Text(
+            'Welcome to $days days flutter by $name',
+          ), //$days are string interpolations
+        ),
       ),
-      body: Material(
-        child: Center(
-          child: Container(
-            child: Text(
-              'Welcome to $days days flutter by $name',
-            ), //$days are string interpolations
-          ),
-        ),    
-      ),
+
       drawer: MyDrawer(),
     );
   }
