@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:myapp/utils/routes.dart';
 
-class LoginPage extends StatelessWidget {
+class LoginPage extends StatefulWidget {
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  String name = "";
+  bool changeButton = false;
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -11,7 +18,7 @@ class LoginPage extends StatelessWidget {
           Image.asset("assets/images/login.png", fit: BoxFit.cover),
           SizedBox(height: 20.0),
           Text(
-            "Welcome",
+            "Welcome $name",
             style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
           SizedBox(height: 20.0),
@@ -27,6 +34,10 @@ class LoginPage extends StatelessWidget {
                     hintText: "Enter Username",
                     labelText: "Username",
                   ),
+                  onChanged: (value) {
+                    name = value;
+                    setState(() {});
+                  },
                 ),
                 TextFormField(
                   obscureText: true,
@@ -36,13 +47,50 @@ class LoginPage extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 20.0),
-                ElevatedButton(
-                  style: TextButton.styleFrom(minimumSize: Size(120, 60)),
-                  onPressed: () {
-                   Navigator.of(context).pushNamed(MyRoutes.homeRoute);
+                InkWell(
+                  
+                  onTap: () async {
+                    setState(() {
+                      changeButton = true;
+                    });
+                    await Future.delayed(Duration(seconds: 1));
+                    // ignore: use_build_context_synchronously
+                    Navigator.of(context).pushNamed(MyRoutes.homeRoute);
                   },
-                  child: Text("Login",style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),),
+                  child: AnimatedContainer(
+                    width: changeButton ? 50 : 150,
+                    height: 50,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: Colors.deepPurple,
+                      borderRadius: BorderRadius.circular(changeButton ? 50 : 8),
+                    ),
+                    duration: Duration(seconds: 1),
+                    child: changeButton
+                        ? Icon(
+                            Icons.done,
+                            color: Colors.white,
+                          )
+                        : Text(
+                      'Login',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
                 ),
+
+                // ElevatedButton(
+                //   style: TextButton.styleFrom(minimumSize: Size(120, 60)),
+                //   onPressed: () {
+                //    Navigator.of(context).pushNamed(MyRoutes.homeRoute);
+                //   },
+                //   child: Text("Login",style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),),
+                // ),
+
               ],
             ),
           ),
